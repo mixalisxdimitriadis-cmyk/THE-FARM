@@ -29,19 +29,17 @@
       border-bottom: 1px solid #eee;
     }
     .gallery-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       background: #fff;
     }
     .tile {
-      flex: 0 0 calc(100% / 4);
       aspect-ratio: 1 / 1;
       min-width: 0;
       overflow: hidden;
       position: relative;
     }
-    .tile:empty { display: none; }
+    .tile.mark { background: #fff; }
     .tile img, .tile video {
       position: absolute;
       inset: 0;
@@ -59,7 +57,7 @@
       color: #6f6f6f;
     }
     @media (max-width: 700px) {
-      .tile { flex-basis: 50%; }
+      .gallery-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -72,7 +70,7 @@
   <main>
     <!-- Add the project title in an h1 here when supplied. -->
     <div class="gallery-row">
-      <div class="tile mark"><img src="images/logosinfo/IMG4.jpg" alt="Corium logo"></div>
+      <div class="tile mark"><!-- Project logo --></div>
       <div class="tile">
         <img src="images/FINALS/corium/corium-boby13645.webp" alt="Corium – 1">
       </div>
