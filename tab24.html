@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toffee – The Farm</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #171717; font-family: Inter, Arial, Helvetica, sans-serif; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      height: clamp(52px, 2.92vw, 74px);
+      padding-inline: clamp(16px, 1vw, 24px);
+      background: #191f3a;
+    }
+    .brand img { display: block; height: clamp(24px, 1.33vw, 34px); }
+    .brand:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    h1 {
+      margin: 0 0 clamp(16px, 1.7vw, 40px);
+      padding: .24em clamp(16px, .85vw, 20px) .12em;
+      font-size: clamp(32px, 2.55vw, 64px);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1;
+      border-bottom: 1px solid #eee;
+    }
+    .gallery-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: #fff;
+      max-width: min(100%, 70vh, 840px);
+      margin-inline: auto;
+    }
+    .tile {
+      flex: 0 0 calc(100% / 1);
+      aspect-ratio: 1 / 1;
+      min-width: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .tile:empty { display: none; }
+    .tile img, .tile video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 22px 16px;
+      font-size: 14px;
+      color: #6f6f6f;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Back to The Farm portfolio">
+      <img src="images/farm logo w.svg" alt="The Farm">
+    </a>
+  </header>
+  <main>
+    <!-- Add the project title in an h1 here when supplied. -->
+    <div class="gallery-row">
+      <div class="tile mark"><!-- Project logo --></div>
+      <div class="tile">
+        <img src="images/logosinfo/toffee1.gif" alt="Toffee – 1">
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <span>© The Farm. All rights reserved.</span>
+  </footer>
+</body>
+</html>
