@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logos &amp; Identity – The Farm</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #171717; font-family: Inter, Arial, Helvetica, sans-serif; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      height: clamp(52px, 2.92vw, 74px);
+      padding-inline: clamp(16px, 1vw, 24px);
+      background: #191f3a;
+    }
+    .brand img { display: block; height: clamp(24px, 1.33vw, 34px); }
+    .brand:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    h1 {
+      margin: 0 0 clamp(16px, 1.7vw, 40px);
+      padding: .24em clamp(16px, .85vw, 20px) .12em;
+      font-size: clamp(32px, 2.55vw, 64px);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1;
+      border-bottom: 1px solid #eee;
+    }
+    .gallery-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: #fff;
+    }
+    .tile {
+      aspect-ratio: 1 / 1;
+      min-width: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .tile.mark { background: #fff; }
+    .tile img, .tile video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .logo-art img { object-fit: contain; padding: 10%; background: #fff; }
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 22px 16px;
+      font-size: 14px;
+      color: #6f6f6f;
+    }
+    @media (max-width: 700px) {
+      .gallery-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Back to The Farm portfolio">
+      <img src="images/farm%20logo%20w.svg" alt="The Farm">
+    </a>
+  </header>
+  <main>
+    <!-- Add the project title in an h1 here when supplied. -->
+    <div class="gallery-row">
+      <div class="tile mark"><!-- Project logo --></div>
+      <div class="tile">
+        <video autoplay muted loop playsinline preload="none" aria-label="Xios – 1" data-gif="images/XIOS3.gif" data-webm="table%2020/XIOS3.webm"></video><noscript><img src="images/XIOS3.gif" alt="Xios – 1"></noscript>
+      </div>
+      <div class="tile"><img src="table%2020/CHIOS.jpg" alt="Chios blue" loading="lazy"></div>
+      <div class="tile"><img src="table%2020/XIOS.jpg" alt="Xios blue" loading="lazy"></div>
+      <div class="tile"><img src="table%2020/CHIOS2.jpg" alt="Chios green" loading="lazy"></div>
+      <div class="tile"><img src="table%2020/XIOS2.jpg" alt="Xios green" loading="lazy"></div>
+      <div class="tile"><img src="table%2020/CHIOS3.jpg" alt="Chios orange" loading="lazy"></div>
+      <div class="tile"><img src="table%2020/XIOS3.jpg" alt="Xios orange" loading="lazy"></div>
+      <div class="tile logo-art"><img src="table%2020/MASTIHA%20FESTIVAL.png" alt="Mastiha Festival logo" loading="lazy"></div>
+      <div class="tile"><img src="table%2020/11ca54112762151.601a9e5a51560.jpg" alt="Mastiha logo" loading="lazy"></div>
+      <div class="tile"><img src="table%2020/web-nemea.webp" alt="Nemea Winery logo" loading="lazy"></div>
+      <div class="tile"><img src="table%2020/web-a-terra.webp" alt="A Terra logo" loading="lazy"></div>
+      <div class="tile logo-art"><img src="table%2020/a079df112762151.601a9c59a55f5.png" alt="Corium logo" loading="lazy"></div>
+      <div class="tile logo-art"><img src="table%2020/a9998d112762151.601bf32874f9f.jpg" alt="Old Farm School Estate wordmarks" loading="lazy"></div>
+      <div class="tile logo-art"><img src="table%2020/b6a384112762151.60c086fe0cabc.jpg" alt="Kourkoulos logo" loading="lazy"></div>
+      <div class="tile logo-art"><img src="table%2020/c18310112762151.601a9e5a519af.png" alt="Enosis logo" loading="lazy"></div>
+      <div class="tile logo-art"><img src="table%2020/d8a69c112762151.601bdf9f09c09.png" alt="Μαμάδες logo" loading="lazy"></div>
+      <div class="tile"><img src="table%2020/web-ivis4.webp" alt="IVIS4 Hotel logo" loading="lazy"></div>
+      <div class="tile logo-art"><img src="table%2020/mr.%26mrs%20GREEK.png" alt="Mr. and Mrs. Greek logo" loading="lazy"></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <span>© The Farm. All rights reserved.</span>
+  </footer>
+  <script>
+    (() => {
+      function start(video) {
+        const fallback = () => {
+          if (!video.isConnected) return;
+          const img = document.createElement('img');
+          img.alt = video.getAttribute('aria-label');
+          img.src = video.dataset.gif;
+          video.replaceWith(img);
+        };
+        if (!video.canPlayType('video/webm; codecs=vp9')) return fallback();
+        video.addEventListener('error', fallback, {once:true});
+        video.muted = true;
+        video.src = video.dataset.webm;
+        video.play().catch(fallback);
+      }
+      const videos = document.querySelectorAll('video[data-gif]');
+      if (!('IntersectionObserver' in window)) return videos.forEach(start);
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+          start(entry.target);
+        }
+      }, {rootMargin:'300px'});
+      videos.forEach(video => observer.observe(video));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HELMEPA – The Farm</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #171717; font-family: Inter, Arial, Helvetica, sans-serif; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      height: clamp(52px, 2.92vw, 74px);
+      padding-inline: clamp(16px, 1vw, 24px);
+      background: #191f3a;
+    }
+    .brand img { display: block; height: clamp(24px, 1.33vw, 34px); }
+    .brand:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    h1 {
+      margin: 0 0 clamp(16px, 1.7vw, 40px);
+      padding: .24em clamp(16px, .85vw, 20px) .12em;
+      font-size: clamp(32px, 2.55vw, 64px);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1;
+      border-bottom: 1px solid #eee;
+    }
+    .gallery-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: #fff;
+    }
+    .tile {
+      aspect-ratio: 1 / 1;
+      min-width: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .tile.mark { background: #fff; }
+    .tile img, .tile video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 22px 16px;
+      font-size: 14px;
+      color: #6f6f6f;
+    }
+    @media (max-width: 700px) {
+      .gallery-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Back to The Farm portfolio">
+      <img src="table%2009/farm%20logo%20w.svg" alt="The Farm">
+    </a>
+  </header>
+  <main>
+    <!-- Add the project title in an h1 here when supplied. -->
+    <div class="gallery-row">
+      <div class="tile mark"><img src="table%2009/%CE%9B%CE%B5%CF%85%CE%BA%CF%8C%20%CE%BB%CE%BF%CE%B3%CF%8C%CF%84%CF%85%CF%80%CE%BF%20HELMEPA%20%CF%83%CE%B5%20%CE%BF%CF%85%CF%81%CE%AC%CE%BD%CE%B9%CE%BF%20%CE%BC%CF%80%CE%BB%CE%B5.png" alt="HELMEPA logo on light blue"></div>
+      <div class="tile">
+        <img src="table%2009/helmepa_booth2.webp" alt="HELMEPA – 1">
+      </div>
+      <div class="tile">
+        <img src="table%2009/IMG_2508.webp" alt="HELMEPA – 2">
+      </div>
+      <div class="tile">
+        <img src="table%2009/IMG_2509.webp" alt="HELMEPA – 3">
+      </div>
+      <div class="tile">
+        <img src="table%2009/IMG_3186.webp" alt="HELMEPA – 4">
+      </div>
+      <div class="tile">
+        <img src="table%2009/IMG_3189.webp" alt="HELMEPA – 5">
+      </div>
+      <div class="tile">
+        <img src="table%2009/helmepa%206.webp" alt="HELMEPA – 6">
+      </div>
+      <div class="tile">
+        <img src="table%2009/helmepa%204.webp" alt="HELMEPA – 7">
+      </div>
+      <div class="tile"><img src="table%2009/IMG28.webp" loading="lazy" alt="HELMEPA underwater campaign"></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <span>© The Farm. All rights reserved.</span>
+  </footer>
+</body>
+</html>

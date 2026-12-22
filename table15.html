@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos – The Farm</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #171717; font-family: Inter, Arial, Helvetica, sans-serif; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      height: clamp(52px, 2.92vw, 74px);
+      padding-inline: clamp(16px, 1vw, 24px);
+      background: #191f3a;
+    }
+    .brand img { display: block; height: clamp(24px, 1.33vw, 34px); }
+    .brand:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    .gallery-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      background: white;
+    }
+    .tile {
+      grid-column: span 2;
+      aspect-ratio: 1;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .film {
+      grid-column: span 3;
+      aspect-ratio: 16 / 9;
+      background: #101010;
+    }
+    @media (max-width: 720px) {
+      .film { grid-column: 1 / -1; }
+    }
+    .tile img, .tile video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .film video { object-fit: contain; }
+    .play, .youtube iframe, .embedded-film {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .play {
+      display: grid;
+      place-items: center;
+      padding: 0;
+      background: #101010;
+      cursor: pointer;
+    }
+    .play svg {
+      position: relative;
+      width: clamp(52px, 6vw, 76px);
+      border-radius: 50%;
+      background: rgba(15, 17, 26, .72);
+      color: white;
+      box-shadow: 0 2px 12px #0003;
+    }
+    .play:hover svg, .play:focus-visible svg { background: #191f3a; }
+    .play:focus-visible svg { outline: 3px solid white; outline-offset: 3px; }
+    .preview-note { position: relative; margin: 0; padding: 20px; color: white; }
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 22px 16px;
+      font-size: 14px;
+      color: #6f6f6f;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Back to The Farm portfolio">
+      <img src="images/farm%20logo%20w.svg" alt="The Farm">
+    </a>
+  </header>
+  <main>
+    <div class="gallery-row">
+      <div class="tile film">
+        <video src="table%2015/keramaris_xryso_manna_11sec.mp4#t=0.1" aria-label="Keramaris – Χρυσό Μάννα" controls playsinline loop preload="metadata"></video>
+      </div>
+      <div class="tile film">
+        <video src="table%2015/veganact%20CV%20ProRes%20upper%209sec%20LOW.mp4#t=0.1" aria-label="Veganact" controls playsinline loop preload="metadata"></video>
+      </div>
+      <div class="tile film">
+        <video src="table%2015/PASSIAS%2013%20wet%20no%20drops_stickers%20new.mp4#t=0.1" aria-label="Passias – 13s" controls playsinline loop preload="metadata"></video>
+      </div>
+      <div class="tile film">
+        <video src="table%2015/PASSIAS%2018s.mp4#t=0.1" aria-label="Passias – 18s" controls playsinline loop preload="metadata"></video>
+      </div>
+      <div class="tile film">
+        <video src="table%2015/PASSIAS_31s.mp4#t=0.1" aria-label="Passias – 31s" controls playsinline loop preload="metadata"></video>
+      </div>
+      <div class="tile film youtube" data-video="FhY89EXUsIo">
+        <button class="play" type="button" aria-label="Play YouTube video 1">
+          <img src="https://i.ytimg.com/vi/FhY89EXUsIo/hqdefault.jpg" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="currentColor" d="M25 18 L47 32 L25 46 Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tile film youtube" data-video="JPFzYGHVQOU">
+        <button class="play" type="button" aria-label="Play YouTube video 2">
+          <img src="https://i.ytimg.com/vi/JPFzYGHVQOU/hqdefault.jpg" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="currentColor" d="M25 18 L47 32 L25 46 Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tile film youtube" data-video="D7HAq8f06hc">
+        <button class="play" type="button" aria-label="Play YouTube video 3">
+          <img src="https://i.ytimg.com/vi/D7HAq8f06hc/hqdefault.jpg" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="currentColor" d="M25 18 L47 32 L25 46 Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tile film youtube" data-video="0nzI9gr-12U">
+        <button class="play" type="button" aria-label="Play YouTube video 4">
+          <img src="https://i.ytimg.com/vi/0nzI9gr-12U/hqdefault.jpg" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="currentColor" d="M25 18 L47 32 L25 46 Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tile film youtube" data-video="B4SqnzfDSD8">
+        <button class="play" type="button" aria-label="Play YouTube video 5">
+          <img src="https://i.ytimg.com/vi/B4SqnzfDSD8/hqdefault.jpg" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="currentColor" d="M25 18 L47 32 L25 46 Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tile film youtube" data-video="K8HUIO5aEaE">
+        <button class="play" type="button" aria-label="Play YouTube video 6">
+          <img src="https://i.ytimg.com/vi/K8HUIO5aEaE/hqdefault.jpg" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="currentColor" d="M25 18 L47 32 L25 46 Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tile film youtube" data-video="-wIIX5oubHo">
+        <button class="play" type="button" aria-label="Play YouTube video 7">
+          <img src="https://i.ytimg.com/vi/-wIIX5oubHo/hqdefault.jpg" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="currentColor" d="M25 18 L47 32 L25 46 Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tile film youtube" data-video="iEwk6qjBWuw">
+        <button class="play" type="button" aria-label="Play YouTube video 8">
+          <img src="https://i.ytimg.com/vi/iEwk6qjBWuw/hqdefault.jpg" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="currentColor" d="M25 18 L47 32 L25 46 Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tile film youtube" data-video="bfFCDAwopdE">
+        <button class="play" type="button" aria-label="Play YouTube video 9">
+          <img src="https://i.ytimg.com/vi/bfFCDAwopdE/hqdefault.jpg" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="currentColor" d="M25 18 L47 32 L25 46 Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tile film youtube" data-video="J5t82awLnjA">
+        <button class="play" type="button" aria-label="Play YouTube video 10">
+          <img src="https://i.ytimg.com/vi/J5t82awLnjA/hqdefault.jpg" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="currentColor" d="M25 18 L47 32 L25 46 Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="tile film youtube" data-video="E6RsNfOckew">
+        <button class="play" type="button" aria-label="Play YouTube video 11">
+          <img src="https://i.ytimg.com/vi/E6RsNfOckew/hqdefault.jpg" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="currentColor" d="M25 18 L47 32 L25 46 Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <span>© The Farm. All rights reserved.</span>
+  </footer>
+  <script>
+    const tiles = Array.from(document.querySelectorAll('.youtube[data-video]'));
+    const preview = 'http://127.0.0.1:55383/table15.html?player=';
+    const requested = new URLSearchParams(location.search).get('player');
+
+    function filmFrame(url, title) {
+      const frame = document.createElement('iframe');
+      frame.title = title;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.src = url;
+      return frame;
+    }
+
+    function embed(id) {
+      return 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&controls=1&rel=0';
+    }
+
+    // Finder previews use the local HTTP page as the YouTube player's parent.
+    if (window.parent !== window && location.href === preview + requested &&
+        tiles.some(tile => tile.dataset.video === requested)) {
+      const frame = filmFrame(embed(requested) + '&mute=1', 'YouTube video');
+      frame.className = 'embedded-film';
+      document.body.replaceChildren(frame);
+      parent.postMessage('table15-ready', '*');
+    } else {
+      const videos = document.querySelectorAll('.film video');
+      let closePlayer;
+      function pauseOthers(active) {
+        videos.forEach(video => { if (video !== active) video.pause(); });
+        if (closePlayer) closePlayer();
+      }
+      videos.forEach(video => video.addEventListener('play', () => pauseOthers(video)));
+
+      tiles.forEach((tile, index) => {
+        const button = tile.querySelector('.play');
+        const id = tile.dataset.video;
+        button.addEventListener('click', () => {
+          pauseOthers();
+          const local = location.protocol === 'file:';
+          const frame = filmFrame(local ? preview + id : embed(id), 'YouTube video ' + (index + 1));
+          let timeout;
+          function cleanup() {
+            clearTimeout(timeout);
+            window.removeEventListener('message', ready);
+          }
+          function ready(event) {
+            if (event.origin === new URL(preview).origin && event.source === frame.contentWindow &&
+                event.data === 'table15-ready') cleanup();
+          }
+          closePlayer = () => {
+            cleanup();
+            tile.replaceChildren(button);
+            closePlayer = null;
+          };
+          if (local) {
+            window.addEventListener('message', ready);
+            timeout = setTimeout(() => {
+              cleanup();
+              const note = document.createElement('p');
+              note.className = 'preview-note';
+              note.setAttribute('role', 'status');
+              note.textContent = 'Open Table 15 through a local web server to play this video.';
+              tile.replaceChildren(note);
+            }, 6000);
+          }
+          tile.replaceChildren(frame);
+          frame.focus();
+        });
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 2 – The Farm</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #171717; font-family: Inter, Arial, Helvetica, sans-serif; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      height: clamp(52px, 2.92vw, 74px);
+      padding-inline: clamp(16px, 1vw, 24px);
+      background: #191f3a;
+    }
+    .brand img { display: block; height: clamp(24px, 1.33vw, 34px); }
+    .brand:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    h1 {
+      margin: 0 0 clamp(16px, 1.7vw, 40px);
+      padding: .24em clamp(16px, .85vw, 20px) .12em;
+      font-size: clamp(32px, 2.55vw, 64px);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1;
+      border-bottom: 1px solid #eee;
+    }
+    .gallery-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: #fff;
+    }
+    .tile {
+      aspect-ratio: 1 / 1;
+      min-width: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .tile.mark { background: #fff; }
+    .tile img, .tile video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product { background: white; }
+    .product img { object-fit: contain; }
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 22px 16px;
+      font-size: 14px;
+      color: #6f6f6f;
+    }
+    @media (max-width: 700px) {
+      .gallery-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Back to The Farm portfolio">
+      <img src="images/farm%20logo%20w.svg" alt="The Farm">
+    </a>
+  </header>
+  <main>
+    <!-- Add the project title in an h1 here when supplied. -->
+    <div class="gallery-row">
+      <div class="tile mark"><!-- Project logo --></div>
+      <div class="tile">
+        <img src="table%2002/2.webp" width="1200" height="1200" alt="Olive oil bottle with olives and bread">
+      </div>
+      <div class="tile">
+        <img src="table%2002/1.webp" width="1200" height="1200" alt="Green biscuit packaging with chocolate biscuits on a wooden table">
+      </div>
+      <div class="tile">
+        <img src="table%2002/tsai.webp" width="1126" height="1126" alt="Mastihashop green tea packaging">
+      </div>
+      <div class="tile">
+        <img src="table%2002/3.webp" width="1200" height="1200" alt="Blue coffee packaging with a cup of coffee">
+      </div>
+      <div class="tile">
+        <img src="table%2002/4.webp" width="1200" height="1200" alt="Espresso capsule box on roasted coffee beans">
+      </div>
+      <div class="tile">
+        <img src="table%2002/5.webp" width="1200" height="1200" alt="Selection of packaged products with festive greenery">
+      </div>
+      <div class="tile">
+        <img src="table%2002/6.webp" width="1200" height="1200" alt="Dark chocolate packaging surrounded by chocolate pieces">
+      </div>
+      <div class="tile product"><img src="table%2002/%CE%A3%CE%A5%CE%A3-032%20%CE%9C%CE%95%CE%A4%CE%91%CE%9B%CE%9B%CE%99%CE%9A%CE%9F%20%CE%9A%CE%9F%CE%A5%CE%A4%CE%99%20%CE%9C%CE%A0%CE%9B%CE%95.webp" loading="lazy" alt="Blue metal tin"></div>
+      <div class="tile product"><img src="table%2002/%CE%A3%CE%A5%CE%A3-033%20%CE%9C%CE%95%CE%A4%CE%91%CE%9B%CE%99%CE%9A%CE%9F%20%CE%9A%CE%9F%CE%A5%CE%A4%CE%99%20%CE%A1%CE%9F%CE%9B%CE%9F%CE%AA.webp" loading="lazy" alt="Clock illustration on metal tin"></div>
+      <div class="tile product"><img src="table%2002/%CE%A4%CE%A1%CE%91-109%20%CE%94%CE%97%CE%9C%CE%97%CE%A4%CE%A1%CE%99%CE%91%CE%9A%CE%91%20%CE%A3%CE%A5%CE%9A%CE%91%20%26%20%CE%9C%CE%91%CE%A3%CE%A4%CE%99%CE%A7%CE%95%CE%9B%CE%91%CE%99%CE%9F.webp" loading="lazy" alt="Fig and mastic cereal packaging"></div>
+      <div class="tile"><img src="table%2002/web-mastiha-liqueurs.webp" alt="Mastiha liqueurs" loading="lazy"></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <span>© The Farm. All rights reserved.</span>
+  </footer>
+</body>
+</html>
